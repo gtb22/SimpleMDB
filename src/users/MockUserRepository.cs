@@ -1,5 +1,6 @@
 using System.Drawing;
 using System.Reflection.Metadata;
+using System.Text.Json;
 using System.Reflection.Metadata.Ecma335;
 
 namespace SimpleMDB;
@@ -8,9 +9,11 @@ public class MockUserRepository : IUserRepository
 {
     private List<User> users;
     private int idCount;
+    private bool newUser;
 
     public MockUserRepository()
     {
+        
         users = [];
         idCount = 0;
 
@@ -35,7 +38,7 @@ public class MockUserRepository : IUserRepository
     public async Task<PagedResult<User>> ReadAll(int page, int size)
     {
         int totalCount = users.Count;
-        int start = Math.Clamp((page - 1) * size, 0, totalCount);
+        int start = Math.Clamp((page - 1)*size, 0, totalCount);
         int length = Math.Clamp(size, 0, totalCount - start);
         List<User> values = users.Slice(start, length);
         var pagedResult = new PagedResult<User>(values, totalCount);
@@ -46,6 +49,7 @@ public class MockUserRepository : IUserRepository
     {
         user.Id = idCount++;
         users.Add(user);
+
 
         return await Task.FromResult(user);
     }

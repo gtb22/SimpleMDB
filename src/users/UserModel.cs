@@ -17,5 +17,9 @@ public class User
         Role = role;
     }
 
+public override string ToString()
+    {
+        return $"User(Id={Id}, Username={Username}, Role={Role}, Salt={Salt})";
+    }
 
 }
